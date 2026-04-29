@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "next-devtools": {
+      "command": "npx",
+      "args": ["-y", "next-devtools-mcp@latest"],
+      "env": {
+        "NEXT_DEVTOOLS_LOG_PRISMA": "true",
+        "NEXT_DEVTOOLS_LOG_APP_ROUTER": "true",
+        "NEXT_DEVTOOLS_LOG_RUNTIME_ERRORS": "true"
+      }
+    }
+  }
+}

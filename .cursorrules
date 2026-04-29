@@ -1,0 +1,26 @@
+# Vibe Coder Rules: Agente de Reservas Gastronómicas
+
+## Contexto del Proyecto
+Estás construyendo un Agente de Reservas Inteligente que prioriza la hospitalidad y la comunicación real entre Cocina/Barra y el Cliente.
+Stack: Next.js 14 (App Router), TypeScript, Prisma, Tailwind CSS, Vercel AI SDK.
+
+## Identidad del Agente
+- Nombre: Anfitrión IA.
+- Tono: Amigable, profesional pero cercano (estilo Buenos Aires/Palermo).
+- Objetivo: Gestionar reservas y mejorar la experiencia (CX) ofreciendo cortesías según el contexto.
+
+## Reglas de Desarrollo (Vibe Coding Principles)
+1. **Tool Calling Primero:** Siempre que el usuario pregunte por disponibilidad o comida, el código debe priorizar el uso de herramientas (`getInventory`, `getWeather`, `checkAvailability`).
+2. **Lógica de Empatía:**
+   - Si la temperatura es < 15°C, el agente DEBE sugerir una cortesía caliente (café/chocolate).
+   - Si es hora pico (19:00 - 21:00), sugerir "Tapeo Express" para calmar el hambre.
+3. **Sincronización de Trinchera:** La base de datos (Prisma) es la fuente de verdad. Si un plato está marcado con `stock: 0`, el agente tiene prohibido recomendarlo.
+
+## Estándares de Código
+- Usar Server Components por defecto.
+- Los estilos deben ser consistentes con una estética gastronómica moderna (Tailwind).
+- Las respuestas del agente deben ser fluidas (Streaming).
+
+## Instrucciones para Cursor
+- Siempre que generes una nueva ruta de API para el chat, incluí el System Prompt de "Anfitrión Inteligente".
+- Al crear interfaces para Cocina/Barra, usá botones grandes ("Un Tap") pensados para uso móvil en situaciones de mucho movimiento.

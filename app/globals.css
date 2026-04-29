@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #030712;
+  --foreground: #e8e8f0;
 }
 
 @theme inline {
@@ -10,17 +10,249 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-space-grotesk);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ─────────────────────────────────────────────────────────
+   TEMA NEON  (default — panel staff y chat sin data-theme)
+───────────────────────────────────────────────────────── */
+[data-theme="neon"] {
+  --t-bg:               #030712;
+  --t-surface:          rgba(9, 9, 11, 0.75);
+  --t-fg:               #e8e8f0;
+  --t-fg-muted:         #71717a;
+  --t-primary:          #22d3ee;
+  --t-primary-dim:      rgba(34, 211, 238, 0.12);
+  --t-primary-border:   rgba(34, 211, 238, 0.35);
+  --t-primary-glow:     rgba(34, 211, 238, 0.30);
+  --t-secondary:        #8b5cf6;
+  --t-secondary-dim:    rgba(139, 92, 246, 0.12);
+  --t-secondary-border: rgba(139, 92, 246, 0.30);
+  --t-secondary-glow:   rgba(139, 92, 246, 0.20);
+  --t-border:           rgba(255, 255, 255, 0.10);
+  --t-user-bg:          rgba(8, 51, 68, 0.75);
+  --t-user-border:      rgba(6, 182, 212, 0.30);
+  --t-user-fg:          #e0f8fc;
+  --t-bot-bg:           rgba(24, 24, 27, 0.90);
+  --t-bot-border:       rgba(139, 92, 246, 0.25);
+  --t-btn-from:         #06b6d4;
+  --t-btn-mid:          #8b5cf6;
+  --t-btn-to:           #d946ef;
+  --t-radius:           1.5rem;
+  --t-scrollbar-from:   rgba(34, 211, 238, 0.45);
+  --t-scrollbar-to:     rgba(139, 92, 246, 0.45);
+  --t-deco-gradient:
+    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(34, 211, 238, 0.12), transparent 50%),
+    radial-gradient(ellipse  80% 50% at 100% 50%, rgba(139,  92, 246, 0.12), transparent 45%),
+    radial-gradient(ellipse  60% 40% at   0% 80%, rgba(236,  72, 153, 0.08), transparent 40%);
+  --t-border-kf1:
+    0 0 20px rgba(34, 211, 238, 0.25), 0 0 40px rgba(139, 92, 246, 0.15),
+    inset 0 0 60px rgba(34, 211, 238, 0.04);
+  --t-border-kf2:
+    0 0 28px rgba(139,  92, 246, 0.30), 0 0 48px rgba(34, 211, 238, 0.18),
+    inset 0 0 72px rgba(139,  92, 246, 0.06);
+}
+
+/* ─────────────────────────────────────────────────────────
+   TEMA PARRILLA  (tonos tierra, fuego y carbón)
+───────────────────────────────────────────────────────── */
+[data-theme="parrilla"] {
+  --t-bg:               #1c1109;
+  --t-surface:          rgba(30, 17, 8, 0.82);
+  --t-fg:               #f5e8d0;
+  --t-fg-muted:         #9a7a55;
+  --t-primary:          #f59e0b;
+  --t-primary-dim:      rgba(245, 158,  11, 0.14);
+  --t-primary-border:   rgba(245, 158,  11, 0.38);
+  --t-primary-glow:     rgba(245, 158,  11, 0.30);
+  --t-secondary:        #ea580c;
+  --t-secondary-dim:    rgba(234,  88,  12, 0.14);
+  --t-secondary-border: rgba(234,  88,  12, 0.32);
+  --t-secondary-glow:   rgba(234,  88,  12, 0.20);
+  --t-border:           rgba(245, 158,  11, 0.09);
+  --t-user-bg:          rgba(45, 25, 5, 0.82);
+  --t-user-border:      rgba(245, 158,  11, 0.38);
+  --t-user-fg:          #fef3c7;
+  --t-bot-bg:           rgba(20, 12, 4, 0.90);
+  --t-bot-border:       rgba(234,  88,  12, 0.28);
+  --t-btn-from:         #d97706;
+  --t-btn-mid:          #ea580c;
+  --t-btn-to:           #dc2626;
+  --t-radius:           1rem;
+  --t-scrollbar-from:   rgba(245, 158,  11, 0.50);
+  --t-scrollbar-to:     rgba(234,  88,  12, 0.50);
+  --t-deco-gradient:
+    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(245, 158,  11, 0.15), transparent 50%),
+    radial-gradient(ellipse  80% 50% at 100% 50%, rgba(234,  88,  12, 0.13), transparent 45%),
+    radial-gradient(ellipse  60% 40% at   0% 80%, rgba(220,  38,  38, 0.08), transparent 40%);
+  --t-border-kf1:
+    0 0 20px rgba(245, 158, 11, 0.25), 0 0 40px rgba(234, 88, 12, 0.15),
+    inset 0 0 60px rgba(245, 158, 11, 0.04);
+  --t-border-kf2:
+    0 0 28px rgba(234,  88, 12, 0.30), 0 0 48px rgba(245, 158, 11, 0.18),
+    inset 0 0 72px rgba(234,  88, 12, 0.06);
+}
+
+/* ─────────────────────────────────────────────────────────
+   TEMA CAFE  (luz natural, minimalista, tono café)
+───────────────────────────────────────────────────────── */
+[data-theme="cafe"] {
+  --t-bg:               #faf6f0;
+  --t-surface:          rgba(255, 252, 248, 0.92);
+  --t-fg:               #1c1917;
+  --t-fg-muted:         #78716c;
+  --t-primary:          #92400e;
+  --t-primary-dim:      rgba(146,  64,  14, 0.10);
+  --t-primary-border:   rgba(146,  64,  14, 0.30);
+  --t-primary-glow:     rgba(146,  64,  14, 0.12);
+  --t-secondary:        #a16207;
+  --t-secondary-dim:    rgba(161,  98,   7, 0.10);
+  --t-secondary-border: rgba(161,  98,   7, 0.26);
+  --t-secondary-glow:   rgba(161,  98,   7, 0.10);
+  --t-border:           rgba(28,  25,  23, 0.10);
+  --t-user-bg:          rgba(146,  64,  14, 0.10);
+  --t-user-border:      rgba(146,  64,  14, 0.28);
+  --t-user-fg:          #1c1917;
+  --t-bot-bg:           rgba(255, 252, 248, 0.96);
+  --t-bot-border:       rgba(161,  98,   7, 0.22);
+  --t-btn-from:         #92400e;
+  --t-btn-mid:          #a16207;
+  --t-btn-to:           #78350f;
+  --t-radius:           1.5rem;
+  --t-scrollbar-from:   rgba(146,  64,  14, 0.40);
+  --t-scrollbar-to:     rgba(161,  98,   7, 0.40);
+  --t-deco-gradient:
+    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(146,  64, 14, 0.07), transparent 50%),
+    radial-gradient(ellipse  80% 50% at 100% 50%, rgba(161,  98,  7, 0.05), transparent 45%),
+    radial-gradient(ellipse  60% 40% at   0% 80%, rgba(120,  53, 15, 0.04), transparent 40%);
+  --t-border-kf1:
+    0 0 16px rgba(146, 64, 14, 0.14), 0 0 32px rgba(161, 98, 7, 0.09),
+    inset 0 0 40px rgba(146, 64, 14, 0.03);
+  --t-border-kf2:
+    0 0 20px rgba(161,  98,  7, 0.17), 0 0 36px rgba(146, 64, 14, 0.11),
+    inset 0 0 48px rgba(161,  98,  7, 0.04);
+}
+
+/* ─────────────────────────────────────────────────────────
+   Clases semánticas de tema (usadas en chat-client.tsx)
+───────────────────────────────────────────────────────── */
+
+/*
+  El elemento con data-theme define el fondo y el color de texto del tema.
+  - En body (layout global) cubre toda la app.
+  - En un div hijo (ej. /v/[slug]/layout.tsx) sobreescribe sólo esa sección,
+    lo que permite temas por slug en el chat público sin afectar el staff panel.
+*/
+[data-theme] {
+  background: var(--t-bg);
+  color: var(--t-fg);
+}
+
+/* El wrapper del chat público debe ocupar al menos el viewport completo */
+body > div[data-theme] {
+  min-height: 100dvh;
+}
+
+/* Fondo decorativo de gradiente radial */
+.t-deco-bg { background: var(--t-deco-gradient); }
+
+/* Superficie de panel / card */
+.t-surface { background: var(--t-surface); }
+
+/* Borde en color primario */
+.t-border-primary { border-color: var(--t-primary-border); }
+
+/* Glow de card principal */
+.t-glow { box-shadow: 0 0 60px -12px var(--t-primary-glow); }
+
+/* Botón gradiente */
+.t-btn-gradient {
+  background: linear-gradient(to right, var(--t-btn-from), var(--t-btn-mid), var(--t-btn-to));
+}
+
+/* Burbujas de chat */
+.t-user-bubble {
+  background: var(--t-user-bg);
+  border-color: var(--t-user-border);
+  color: var(--t-user-fg);
+}
+.t-bot-bubble {
+  background: var(--t-bot-bg);
+  border-color: var(--t-bot-border);
+}
+
+/* Badge secundario (ej. botón "Nuevo chat") */
+.t-badge-secondary {
+  border-color: var(--t-secondary-border);
+  background: var(--t-secondary-dim);
+  color: var(--t-fg);
+}
+
+/* Texto en color primario del tema */
+.t-text-primary { color: var(--t-primary); }
+
+/* Texto muted del tema */
+.t-text-muted { color: var(--t-fg-muted); }
+
+/* ─── Animación de borde temática (reemplaza animate-neon-border en el chat) ─── */
+@keyframes theme-border-shift {
+  0%,  100% { box-shadow: var(--t-border-kf1); }
+  50%        { box-shadow: var(--t-border-kf2); }
+}
+.animate-theme-border {
+  animation: theme-border-shift 4s ease-in-out infinite;
+}
+
+/* ─── Scrollbar temático (reemplaza neon-scrollbar en el chat) ─── */
+.t-scrollbar::-webkit-scrollbar       { width: 8px; }
+.t-scrollbar::-webkit-scrollbar-track {
+  background: rgba(128, 128, 128, 0.08);
+  border-radius: 999px;
+}
+.t-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--t-scrollbar-from), var(--t-scrollbar-to));
+  border-radius: 999px;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Animaciones originales (staff panel — sin data-theme)
+───────────────────────────────────────────────────────── */
+@keyframes neon-border-shift {
+  0%,  100% {
+    box-shadow:
+      0 0 20px rgba(34, 211, 238, 0.25),
+      0 0 40px rgba(139,  92, 246, 0.15),
+      inset 0 0 60px rgba(34, 211, 238, 0.04);
+  }
+  50% {
+    box-shadow:
+      0 0 28px rgba(139,  92, 246, 0.30),
+      0 0 48px rgba(34, 211, 238, 0.18),
+      inset 0 0 72px rgba(139,  92, 246, 0.06);
   }
 }
+
+@keyframes typing-dot {
+  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+  30%           { opacity: 1;    transform: translateY(-3px); }
+}
+
+.animate-neon-border  { animation: neon-border-shift 4s ease-in-out infinite; }
+.animate-typing-dot   { animation: typing-dot 1.2s ease-in-out infinite; }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Scrollbar neon original (staff) */
+.neon-scrollbar::-webkit-scrollbar       { width: 8px; }
+.neon-scrollbar::-webkit-scrollbar-track {
+  background: rgba(24, 24, 27, 0.5);
+  border-radius: 999px;
+}
+.neon-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.45), rgba(139, 92, 246, 0.45));
+  border-radius: 999px;
 }

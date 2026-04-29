@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Agente Reservas
 
-## Getting Started
+AI-powered reservation assistant for restaurants, built with Next.js 16, Prisma, PostgreSQL (Supabase), and Vercel AI SDK.
 
-First, run the development server:
+## What This Project Does
+
+- Public conversational experience for customers to check availability and book a table.
+- Staff dashboard to manage reservations, inventory, venue status, and operational actions.
+- Tool-based AI orchestration for safe actions (`checkAvailability`, `makeBooking`, inventory checks).
+- Cost-optimized model setup (current chat provider: Groq).
+
+## Why This Is Interesting (Recruiter View)
+
+- End-to-end product thinking: customer UX, staff operations, and business workflows.
+- Production-style architecture: App Router, domain modules, data modeling, and server actions.
+- Strong AI integration beyond chat: tool calling, guardrails, and operational automation.
+- Real-world constraints handled: quota changes, migration consistency, and fallback strategy.
+
+## Tech Stack
+
+- **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS
+- **AI:** Vercel AI SDK 6, Groq provider (`@ai-sdk/groq`)
+- **Data:** PostgreSQL (Supabase), Prisma ORM, pgvector-ready schema
+- **Testing:** Playwright (E2E), ESLint
+
+## Core Features
+
+- Conversational booking assistant with structured tool calls
+- Staff panel with:
+  - occupancy overview,
+  - upcoming reservations,
+  - inventory-aware operational actions
+- Semantic-memory data model (`CustomerInsight`) for RAG-ready personalization
+- Migration baseline and reproducibility workflow for clean environment setup
+
+## Architecture (High Level)
+
+- `app/`: Next.js routes and UI (`/v/[slug]`, `/staff`, `/api/chat`)
+- `lib/`: AI prompt/tools, Prisma client, reusable infrastructure
+- `src/modules/`: domain/application logic (bookings, inventory)
+- `prisma/`: schema + baseline migration
+
+## Quick Start
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Configure `.env` (minimum):
+
+```env
+DATABASE_URL=...
+DIRECT_URL=...
+GROQ_API_KEY=...
+STAFF_PASSWORD=...
+DEFAULT_VENUE_SLUG=bar-neon
+```
+
+3. Generate Prisma Client:
+
+```bash
+npm run db:generate
+```
+
+4. Run locally:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Public app: `http://localhost:3000`
+- Staff: `http://localhost:3000/staff`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Database & Migration Notes
 
-## Learn More
+- Source of truth: `prisma/schema.prisma`
+- Baseline migration: `prisma/migrations/20260426_baseline/migration.sql`
+- Reproducibility guide: `REPRODUCIBILITY.md`
+- Team rule: use migrations (`prisma migrate dev`), avoid `db push`
 
-To learn more about Next.js, take a look at the following resources:
+## Current AI Runtime Mode
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Chat completion: Groq model (`llama-3.3-70b-versatile`)
+- RAG retrieval is temporarily disabled in low-cost mode to remove dependency on paid embedding quotas.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Status
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Prototype / pre-production.  
+Main flows are functional and evolving with iterative hardening.

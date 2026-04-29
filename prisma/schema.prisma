@@ -1,0 +1,164 @@
+// Agente de Reservas — fuente de verdad para disponibilidad e inventario (stock 0 = no recomendar)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Supabase (Postgres): `DATABASE_URL` = pooler (app); `DIRECT_URL` = conexión directa (migraciones).
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Venue {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String?
+  phone       String?
+  /// Dirección física del local (ej. "Thames 1234, Palermo, CABA").
+  direccion   String?
+  maxCapacity Int      @default(40)
+  tableCount  Int      @default(10)
+  /// Hora de apertura en formato HH:mm, zona horaria local del venue (ej. "18:00").
+  aperturaHora String? @default("18:00")
+  /// Hora de cierre en formato HH:mm (puede ser mayor a medianoche, ej. "02:00").
+  cierreHora   String? @default("02:00")
+  /// Tema visual del chat público: NEON | PARRILLA | CAFE.
+  theme               String  @default("NEON")
+  /// Kill switch: en false el Agente IA informa que el local no está tomando reservas.
+  isAcceptingBookings Boolean @default(true)
+  promptVibe  String   @default("Sos un anfitrion elegante, cercano y resolutivo.")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  bookings Booking[]
+  products Product[]
+  customerInsights CustomerInsight[]
+}
+
+/// Local gastronómico (sede del negocio).
+model Local {
+  id        String   @id @default(cuid())
+  nombre    String
+  /// Estilo / identidad del lugar (ej. "Palermo", "Bodegón", "Wine bar").
+  vibe      String
+  direccion String?
+  telefono  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  mesas      Mesa[]
+  reservas   Booking[]
+  inventario Inventario[]
+}
+
+/// Mesa física asignable a reservas.
+model Mesa {
+  id        String   @id @default(cuid())
+  localId   String
+  /// Etiqueta visible (ej. "12", "Barra 3", "Patio").
+  numero    String
+  capacidad Int
+  activa    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  local    Local     @relation(fields: [localId], references: [id], onDelete: Cascade)
+  reservas Booking[]
+
+  @@unique([localId, numero])
+  @@index([localId])
+}
+
+enum EstadoReserva {
+  PENDIENTE
+  CONFIRMADA
+  CANCELADA
+  COMPLETADA
+}
+
+enum CategoriaProducto {
+  BARRA
+  COCINA
+}
+
+/// Reserva de comensales en una mesa.
+model Booking {
+  id            String        @id @default(cuid())
+  venueId       String
+  localId       String
+  mesaId        String
+  fechaHora     DateTime
+  pax           Int
+  nombreCliente String
+  telefono      String?
+  email         String?
+  estado        EstadoReserva @default(PENDIENTE)
+  notas         String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  venue Venue @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  local Local @relation(fields: [localId], references: [id], onDelete: Cascade)
+  mesa  Mesa  @relation(fields: [mesaId], references: [id], onDelete: Restrict)
+
+  @@index([venueId, fechaHora])
+  @@index([localId, fechaHora])
+  @@index([mesaId, fechaHora])
+}
+
+/// Ítems de cocina/barra — `stock` 0 = agotado (el agente no debe recomendarlo).
+model Inventario {
+  id          String   @id @default(cuid())
+  localId     String
+  nombre      String
+  categoria   String?
+  descripcion String?
+  /// Unidades disponibles; 0 = sin stock.
+  stock       Int      @default(0)
+  activo      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  local Local @relation(fields: [localId], references: [id], onDelete: Cascade)
+
+  @@unique([localId, nombre])
+  @@index([localId])
+}
+
+/// Producto simplificado para tablero de stock del staff.
+model Product {
+  id          String            @id @default(cuid())
+  venueId     String
+  name        String
+  category    CategoriaProducto
+  isAvailable Boolean           @default(true)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  venue Venue @relation(fields: [venueId], references: [id], onDelete: Cascade)
+
+  @@unique([venueId, name])
+  @@index([venueId, category, isAvailable])
+}
+
+/// Memoria semántica de preferencias/restricciones del cliente para personalizar atención.
+model CustomerInsight {
+  id          String   @id @default(cuid())
+  venueId     String
+  /// Identificador del cliente (email, teléfono o ID interno normalizado).
+  customerKey String
+  /// Insight humano legible (ej: "Prefiere mesa junto a la ventana").
+  insight     String
+  /// Embedding del insight (pgvector 768D con text-embedding-004). Se consulta por similitud en RAG.
+  embedding   Unsupported("vector(768)")
+  source      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  venue Venue @relation(fields: [venueId], references: [id], onDelete: Cascade)
+
+  @@index([venueId, customerKey])
+}
