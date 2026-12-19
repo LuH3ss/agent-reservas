@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+.env.local
+.env.vercel.local
+scripts/set-vercel-env.mjs
+scripts/migrate-remote.mjs
+scripts/check-remote.mjs

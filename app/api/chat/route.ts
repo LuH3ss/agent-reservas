@@ -17,7 +17,7 @@ export async function POST(req: Request) {
   }
 
   const groq = createGroq({ apiKey: groqApiKey });
-  const model = groq("llama-3.3-70b-versatile");
+  const model = groq("openai/gpt-oss-120b");
 
   let body: unknown;
   try {
