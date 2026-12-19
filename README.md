@@ -1,54 +1,56 @@
 # Agente Reservas
 
-AI-powered reservation assistant for restaurants, built with Next.js 16, Prisma, PostgreSQL (Supabase), and Vercel AI SDK.
+Asistente de reservas para restaurantes. El cliente consulta disponibilidad y reserva una mesa conversando con el agente. El personal gestiona reservas, inventario y el estado del local.
 
-## What This Project Does
+Demo: [https://agent-reservas.vercel.app](https://agent-reservas.vercel.app)
 
-- Public conversational experience for customers to check availability and book a table.
-- Staff dashboard to manage reservations, inventory, venue status, and operational actions.
-- Tool-based AI orchestration for safe actions (`checkAvailability`, `makeBooking`, inventory checks).
-- Cost-optimized model setup (current chat provider: Groq).
+Forma parte del portfolio de Lucas Hess: [https://fs-jr-portfolio.vercel.app](https://fs-jr-portfolio.vercel.app)
 
-## Why This Is Interesting (Recruiter View)
+## Qué hace
 
-- End-to-end product thinking: customer UX, staff operations, and business workflows.
-- Production-style architecture: App Router, domain modules, data modeling, and server actions.
-- Strong AI integration beyond chat: tool calling, guardrails, and operational automation.
-- Real-world constraints handled: quota changes, migration consistency, and fallback strategy.
+- Experiencia pública para consultar disponibilidad y reservar una mesa.
+- Panel de personal para reservas, inventario, estado del local y acciones operativas.
+- Orquestación con herramientas (`checkAvailability`, `makeBooking`, consultas de inventario).
+- Chat con Groq a través de Vercel AI SDK.
 
-## Tech Stack
+## Stack
 
 - **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS
-- **AI:** Vercel AI SDK 6, Groq provider (`@ai-sdk/groq`)
-- **Data:** PostgreSQL (Supabase), Prisma ORM, pgvector-ready schema
-- **Testing:** Playwright (E2E), ESLint
+- **IA:** Vercel AI SDK 6, Groq (`openai/gpt-oss-120b`)
+- **Datos:** PostgreSQL en Neon, Prisma ORM, esquema preparado para pgvector
+- **Deploy:** Vercel
+- **Testing:** Playwright, ESLint
 
-## Core Features
+## Funciones
 
-- Conversational booking assistant with structured tool calls
-- Staff panel with:
-  - occupancy overview,
-  - upcoming reservations,
-  - inventory-aware operational actions
-- Semantic-memory data model (`CustomerInsight`) for RAG-ready personalization
-- Migration baseline and reproducibility workflow for clean environment setup
+- Asistente conversacional de reservas con tool calls
+- Panel de personal con ocupación, próximas reservas y acciones según inventario
+- Modelo de memoria semántica (`CustomerInsight`)
+- Migración baseline para levantar la base desde cero
 
-## Architecture (High Level)
+## Arquitectura
 
-- `app/`: Next.js routes and UI (`/v/[slug]`, `/staff`, `/api/chat`)
-- `lib/`: AI prompt/tools, Prisma client, reusable infrastructure
-- `src/modules/`: domain/application logic (bookings, inventory)
-- `prisma/`: schema + baseline migration
+- `app/`: rutas y UI (`/v/[slug]`, `/staff`, `/api/chat`)
+- `lib/`: prompt, herramientas de IA, Prisma
+- `src/modules/`: reservas e inventario
+- `prisma/`: esquema y migración baseline
 
-## Quick Start
+## Demo online
 
-1. Install dependencies:
+- App pública: [https://agent-reservas.vercel.app/v/bar-neon](https://agent-reservas.vercel.app/v/bar-neon)
+- Panel de personal: [https://agent-reservas.vercel.app/login-staff](https://agent-reservas.vercel.app/login-staff)
+
+El local de ejemplo es `bar-neon` (Neon Pulse Resto).
+
+## Uso local
+
+1. Instalar dependencias:
 
 ```bash
 npm install
 ```
 
-2. Configure `.env` (minimum):
+2. Configurar `.env`:
 
 ```env
 DATABASE_URL=...
@@ -58,36 +60,42 @@ STAFF_PASSWORD=...
 DEFAULT_VENUE_SLUG=bar-neon
 ```
 
-3. Generate Prisma Client:
+3. Generar Prisma Client y aplicar migraciones:
 
 ```bash
 npm run db:generate
+npx prisma migrate deploy
 ```
 
-4. Run locally:
+4. Cargar datos de ejemplo:
+
+```bash
+npm run db:seed
+```
+
+5. Correr la app:
 
 ```bash
 npm run dev
 ```
 
-5. Open:
+6. Abrir:
 
-- Public app: `http://localhost:3000`
-- Staff: `http://localhost:3000/staff`
+- App pública: `http://localhost:3000`
+- Personal: `http://localhost:3000/login-staff`
 
-## Database & Migration Notes
+## Base de datos
 
-- Source of truth: `prisma/schema.prisma`
-- Baseline migration: `prisma/migrations/20260426_baseline/migration.sql`
-- Reproducibility guide: `REPRODUCIBILITY.md`
-- Team rule: use migrations (`prisma migrate dev`), avoid `db push`
+- Fuente de verdad: `prisma/schema.prisma`
+- Migración baseline: `prisma/migrations/20260426_baseline/migration.sql`
+- Guía de reproducibilidad: `REPRODUCIBILITY.md`
+- En el build de Vercel se ejecuta `prisma migrate deploy`
 
-## Current AI Runtime Mode
+## Modo actual de IA
 
-- Chat completion: Groq model (`llama-3.3-70b-versatile`)
-- RAG retrieval is temporarily disabled in low-cost mode to remove dependency on paid embedding quotas.
+- Chat: Groq, modelo `openai/gpt-oss-120b`
+- La recuperación RAG está desactivada en el modo de bajo costo
 
-## Project Status
+## Estado
 
-Prototype / pre-production.  
-Main flows are functional and evolving with iterative hardening.
+Demo publicada. Los flujos principales de reserva y panel de personal están funcionando.
